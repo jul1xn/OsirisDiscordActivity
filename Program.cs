@@ -8,6 +8,8 @@ namespace OsirisDiscordActivity
 {
     internal static class Program
     {
+        public static OsirisHandler handler = new OsirisHandler();
+
         /// <summary>
         /// The main entry point for the application.
         /// </summary>
@@ -16,7 +18,7 @@ namespace OsirisDiscordActivity
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new LoginScreen());
+            Application.Run(new LoginScreen(handler));
         }
     }
 }
