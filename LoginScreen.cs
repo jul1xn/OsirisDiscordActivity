@@ -19,6 +19,32 @@ namespace OsirisDiscordActivity
         {
             InitializeComponent();
             this.handler = handler;
+
+            TokenCheck();
+        }
+
+        private async void TokenCheck()
+        {
+            string token = TokenStorage.LoadToken();
+            if (token != null)
+            {
+                label2.Visible = true;
+                label1.Visible = false;
+                inputField.Visible = false;
+                loginBtn.Visible = false;
+                try
+                {
+                    Gebruiker gebruiker = await handler.LoginWithToken(token);
+                    LoadMain(gebruiker);
+                }
+                catch
+                {
+                    // Token is invalid or expired, do nothing and let the user log in manually
+                    label1.Visible = true;
+                    inputField.Visible = true;
+                    loginBtn.Visible = true;
+                }
+            }
         }
 
         private async void loginBtn_Click(object sender, EventArgs e)
@@ -29,16 +55,24 @@ namespace OsirisDiscordActivity
             Gebruiker gebruiker = await handler.LoginWithToken(token);
             if (gebruiker != null)
             {
+                // Save token
+                TokenStorage.SaveToken(token);
+
                 MessageBox.Show($"Login geslaagd! Klik op OK om door te gaan.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                Hide();
-                MainWindow mainWindow = new MainWindow(handler, gebruiker);
-                mainWindow.ShowDialog();
-                Close();
+                LoadMain(gebruiker);
             }
             else
             {
                 MessageBox.Show("Login failed. Check je token en probeer het opnieuw.", "Fout", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
+        }
+
+        private void LoadMain(Gebruiker gebruiker)
+        {
+            Hide();
+            MainWindow mainWindow = new MainWindow(handler, gebruiker);
+            mainWindow.ShowDialog();
+            Close();
         }
     }
 }

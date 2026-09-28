@@ -1,10 +1,5 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.Remoting.Lifetime;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
 using DiscordRPC;
 using OsirisDiscordActivity.Data;
 
@@ -23,112 +18,59 @@ namespace OsirisDiscordActivity
             _discord.ClearPresence();
         }
 
+        private DateTime TimeStringToDateTime(string time)
+        {
+            DateTime localTime = DateTime.Today + TimeSpan.Parse(time);
+            DateTime utcTime = localTime.ToUniversalTime();
+
+            return utcTime;
+        }
+
         public void HuidigeLes(Les les)
         {
-            string locatie = string.IsNullOrWhiteSpace(les.Locatie)
-                ? ""
-                : $" in {les.Locatie}";
+            string locatie = string.IsNullOrWhiteSpace(les.Locatie) ? "" : $" in {les.Locatie}";
+            string docenten = les.Docenten != null && les.Docenten.Count > 0 ? string.Join(", ", les.Docenten.Select(d => d.Naam)) : "onbekende docent";
+            string notitie = string.IsNullOrWhiteSpace(les.Notitie) ? "" : $" ({les.Notitie})";
 
-            string docenten = les.Docenten != null && les.Docenten.Count > 0
-                ? string.Join(", ", les.Docenten.Select(d => d.Naam))
-                : "onbekende docent";
+            DateTime endTime = TimeStringToDateTime(les.TijdTot);
 
-            string notitie = string.IsNullOrWhiteSpace(les.Notitie)
-                ? ""
-                : $" ({les.Notitie})";
-
-            DateTime lesDatum = les.Datum.ToLocalTime().Date;
-
-            TimeSpan startTijd =
-                TimeSpan.ParseExact(les.TijdVanaf, @"hh\:mm", null);
-
-            TimeSpan eindTijd =
-                TimeSpan.ParseExact(les.TijdTot, @"hh\:mm", null);
-
-            DateTime lesStartTijd = DateTime.SpecifyKind(
-                lesDatum.Add(startTijd),
-                DateTimeKind.Local
-            );
-
-            DateTime lesEindTijd = DateTime.SpecifyKind(
-                lesDatum.Add(eindTijd),
-                DateTimeKind.Local
-            );
-
-            long startUnix =
-                new DateTimeOffset(lesStartTijd).ToUnixTimeSeconds();
-
-            long endUnix =
-                new DateTimeOffset(lesEindTijd).ToUnixTimeSeconds();
-
-            System.Diagnostics.Debug.WriteLine(
-                $"Start: {lesStartTijd} | Unix: {startUnix}"
-            );
-
-            System.Diagnostics.Debug.WriteLine(
-                $"End: {lesEindTijd} | Unix: {endUnix}"
-            );
-
-            System.Diagnostics.Debug.WriteLine(
-                $"Verschil: {endUnix - startUnix} seconden"
-            );
-
-            _discord.SetPresence(new RichPresence()
+            RichPresence presence = new RichPresence()
             {
                 Details = $"Heeft op dit moment {les.Onderwerp}{locatie}",
                 State = $"Van {docenten}{notitie}",
-
-                Timestamps = new Timestamps()
-                {
-                    Start = lesStartTijd,
-                    End = lesEindTijd
+                Timestamps = new Timestamps() {
+                    End = endTime
                 },
-
-                Assets = new Assets()
-                {
+                Assets = new Assets() {
                     LargeImageKey = "technova",
                     LargeImageText = "Osiris Discord Activity"
                 }
-            });
+            };
+            _discord.SetPresence(presence);
         }
 
         public void VolgendeLes(Les les)
         {
-            string locatie = string.IsNullOrWhiteSpace(les.Locatie)
-                ? ""
-                : $" in {les.Locatie}";
+            string locatie = string.IsNullOrWhiteSpace(les.Locatie) ? "" : les.Locatie;
+            string docenten = les.Docenten != null && les.Docenten.Count > 0 ? string.Join(", ", les.Docenten.Select(d => d.Naam)): "onbekende docent";
+            string notitie = string.IsNullOrWhiteSpace(les.Notitie) ? "" : $" ({les.Notitie})";
 
-            string docenten = les.Docenten != null && les.Docenten.Count > 0
-                ? string.Join(", ", les.Docenten.Select(d => d.Naam))
-                : "onbekende docent";
+            DateTime endTime = TimeStringToDateTime(les.TijdVanaf);
 
-            string notitie = string.IsNullOrWhiteSpace(les.Notitie)
-                ? ""
-                : $" ({les.Notitie})";
-
-            DateTime lesDatum = les.Datum.ToLocalTime().Date;
-
-            TimeSpan startTijd =
-                TimeSpan.ParseExact(les.TijdVanaf, @"hh\:mm", null);
-
-            DateTime lesStartTijd = lesDatum.Add(startTijd);
-
-            _discord.SetPresence(new RichPresence()
+            RichPresence presence = new RichPresence()
             {
                 Details = "Heeft op dit moment geen les",
-                State = $"Heeft straks {les.Onderwerp}{locatie} • Van {docenten}{notitie}",
-
-                Timestamps = new Timestamps()
-                {
-                    End = lesStartTijd
+                State = $"Heeft straks {les.Onderwerp} in {locatie} van {docenten}{notitie}",
+                Timestamps = new Timestamps() {
+                    End = endTime
                 },
-
-                Assets = new Assets()
-                {
+                Assets = new Assets() {
                     LargeImageKey = "technova",
                     LargeImageText = "Osiris Discord Activity"
                 }
-            });
+            };
+            
+            _discord.SetPresence(presence);
         }
 
         public void GeenLes()
@@ -136,8 +78,7 @@ namespace OsirisDiscordActivity
             _discord.SetPresence(new RichPresence()
             {
                 Details = "Heeft op dit moment geen les",
-                State = "Heeft momenteel geen les en is vrij. Yippee!",
-
+                State = "Heeft momenteel geen les en is vrij!",
                 Assets = new Assets()
                 {
                     LargeImageKey = "technova",
