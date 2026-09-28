@@ -89,12 +89,18 @@ namespace OsirisDiscordActivity
 
         public void Stop()
         {
-            if (_discord != null)
+            try
             {
-                _discord.ClearPresence();
+                if (_discord != null)
+                {
+                    _discord.ClearPresence();
+                }
             }
-
-            _discord?.Dispose();
+            catch { }
+            finally
+            {
+                _discord?.Dispose();
+            }
         }
     }
 }

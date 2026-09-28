@@ -1,162 +1,222 @@
-﻿namespace OsirisDiscordActivity
+namespace OsirisDiscordActivity
 {
     partial class MainWindow
     {
-        /// <summary>
-        /// Required designer variable.
-        /// </summary>
         private System.ComponentModel.IContainer components = null;
+        private System.Windows.Forms.Panel profilePanel;
+        private System.Windows.Forms.Panel discordPanel;
+        private System.Windows.Forms.Panel lessonPanel;
+        private System.Windows.Forms.Label profileHeadingLabel;
+        private System.Windows.Forms.Label discordHeadingLabel;
+        private System.Windows.Forms.Label lessonHeadingLabel;
+        private System.Windows.Forms.Label osirisInfoLabel;
+        private System.Windows.Forms.PictureBox osirisPfp;
+        private System.Windows.Forms.Button discordStartBtn;
+        private System.Windows.Forms.Button discordStopBtn;
+        private System.Windows.Forms.Label discordStatusLabel;
+        private System.Windows.Forms.Label roosterStatusLabel;
+        private System.Windows.Forms.Label lesLabel;
 
-        /// <summary>
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
-            {
                 components.Dispose();
-            }
             base.Dispose(disposing);
         }
 
         #region Windows Form Designer generated code
 
-        /// <summary>
-        /// Required method for Designer support - do not modify
-        /// the contents of this method with the code editor.
-        /// </summary>
         private void InitializeComponent()
         {
-            this.groupBox1 = new System.Windows.Forms.GroupBox();
+            this.profilePanel = new System.Windows.Forms.Panel();
+            this.discordPanel = new System.Windows.Forms.Panel();
+            this.lessonPanel = new System.Windows.Forms.Panel();
+            this.profileHeadingLabel = new System.Windows.Forms.Label();
+            this.discordHeadingLabel = new System.Windows.Forms.Label();
+            this.lessonHeadingLabel = new System.Windows.Forms.Label();
             this.osirisInfoLabel = new System.Windows.Forms.Label();
             this.osirisPfp = new System.Windows.Forms.PictureBox();
-            this.groupBox2 = new System.Windows.Forms.GroupBox();
             this.discordStartBtn = new System.Windows.Forms.Button();
             this.discordStopBtn = new System.Windows.Forms.Button();
-            this.groupBox3 = new System.Windows.Forms.GroupBox();
+            this.discordStatusLabel = new System.Windows.Forms.Label();
+            this.roosterStatusLabel = new System.Windows.Forms.Label();
             this.lesLabel = new System.Windows.Forms.Label();
-            this.groupBox1.SuspendLayout();
+            this.profilePanel.SuspendLayout();
+            this.discordPanel.SuspendLayout();
+            this.lessonPanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.osirisPfp)).BeginInit();
-            this.groupBox2.SuspendLayout();
-            this.groupBox3.SuspendLayout();
             this.SuspendLayout();
-            // 
-            // groupBox1
-            // 
-            this.groupBox1.Controls.Add(this.osirisPfp);
-            this.groupBox1.Controls.Add(this.osirisInfoLabel);
-            this.groupBox1.Location = new System.Drawing.Point(12, 12);
-            this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Size = new System.Drawing.Size(396, 266);
-            this.groupBox1.TabIndex = 0;
-            this.groupBox1.TabStop = false;
-            this.groupBox1.Text = "Osiris Status";
-            // 
-            // osirisInfoLabel
-            // 
-            this.osirisInfoLabel.AutoSize = true;
-            this.osirisInfoLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.osirisInfoLabel.Location = new System.Drawing.Point(6, 18);
-            this.osirisInfoLabel.Name = "osirisInfoLabel";
-            this.osirisInfoLabel.Size = new System.Drawing.Size(254, 58);
-            this.osirisInfoLabel.TabIndex = 0;
-            this.osirisInfoLabel.Text = "Ingelogd als John Doe\r\nRol: STUDENT";
-            // 
+            //
+            // profilePanel
+            //
+            this.profilePanel.BackColor = System.Drawing.Color.White;
+            this.profilePanel.Controls.Add(this.profileHeadingLabel);
+            this.profilePanel.Controls.Add(this.osirisPfp);
+            this.profilePanel.Controls.Add(this.osirisInfoLabel);
+            this.profilePanel.Location = new System.Drawing.Point(24, 22);
+            this.profilePanel.Name = "profilePanel";
+            this.profilePanel.Size = new System.Drawing.Size(760, 132);
+            this.profilePanel.TabIndex = 0;
+            //
+            // profileHeadingLabel
+            //
+            this.profileHeadingLabel.Font = new System.Drawing.Font("Segoe UI Semibold", 10F, System.Drawing.FontStyle.Bold);
+            this.profileHeadingLabel.ForeColor = System.Drawing.Color.FromArgb(85, 98, 119);
+            this.profileHeadingLabel.Location = new System.Drawing.Point(20, 12);
+            this.profileHeadingLabel.Name = "profileHeadingLabel";
+            this.profileHeadingLabel.Size = new System.Drawing.Size(700, 24);
+            this.profileHeadingLabel.TabIndex = 0;
+            this.profileHeadingLabel.Text = "OSIRIS-ACCOUNT";
+            //
             // osirisPfp
-            // 
-            this.osirisPfp.Location = new System.Drawing.Point(6, 97);
+            //
+            this.osirisPfp.BackColor = System.Drawing.Color.FromArgb(239, 244, 253);
+            this.osirisPfp.Location = new System.Drawing.Point(20, 43);
             this.osirisPfp.Name = "osirisPfp";
-            this.osirisPfp.Size = new System.Drawing.Size(158, 136);
+            this.osirisPfp.Size = new System.Drawing.Size(70, 70);
             this.osirisPfp.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.osirisPfp.TabIndex = 1;
             this.osirisPfp.TabStop = false;
-            // 
-            // groupBox2
-            // 
-            this.groupBox2.Controls.Add(this.discordStopBtn);
-            this.groupBox2.Controls.Add(this.discordStartBtn);
-            this.groupBox2.Location = new System.Drawing.Point(414, 12);
-            this.groupBox2.Name = "groupBox2";
-            this.groupBox2.Size = new System.Drawing.Size(374, 266);
-            this.groupBox2.TabIndex = 2;
-            this.groupBox2.TabStop = false;
-            this.groupBox2.Text = "Discord Activity";
-            // 
+            //
+            // osirisInfoLabel
+            //
+            this.osirisInfoLabel.Font = new System.Drawing.Font("Segoe UI", 12F);
+            this.osirisInfoLabel.ForeColor = System.Drawing.Color.FromArgb(28, 39, 58);
+            this.osirisInfoLabel.Location = new System.Drawing.Point(108, 48);
+            this.osirisInfoLabel.Name = "osirisInfoLabel";
+            this.osirisInfoLabel.Size = new System.Drawing.Size(610, 62);
+            this.osirisInfoLabel.TabIndex = 2;
+            this.osirisInfoLabel.Text = "Ingelogd als ...\r\nRol: ...";
+            //
+            // discordPanel
+            //
+            this.discordPanel.BackColor = System.Drawing.Color.White;
+            this.discordPanel.Controls.Add(this.discordHeadingLabel);
+            this.discordPanel.Controls.Add(this.discordStartBtn);
+            this.discordPanel.Controls.Add(this.discordStopBtn);
+            this.discordPanel.Controls.Add(this.discordStatusLabel);
+            this.discordPanel.Location = new System.Drawing.Point(24, 170);
+            this.discordPanel.Name = "discordPanel";
+            this.discordPanel.Size = new System.Drawing.Size(760, 138);
+            this.discordPanel.TabIndex = 1;
+            //
+            // discordHeadingLabel
+            //
+            this.discordHeadingLabel.Font = new System.Drawing.Font("Segoe UI Semibold", 13F, System.Drawing.FontStyle.Bold);
+            this.discordHeadingLabel.ForeColor = System.Drawing.Color.FromArgb(28, 39, 58);
+            this.discordHeadingLabel.Location = new System.Drawing.Point(20, 13);
+            this.discordHeadingLabel.Name = "discordHeadingLabel";
+            this.discordHeadingLabel.Size = new System.Drawing.Size(700, 29);
+            this.discordHeadingLabel.TabIndex = 0;
+            this.discordHeadingLabel.Text = "Discord-activiteit";
+            //
             // discordStartBtn
-            // 
-            this.discordStartBtn.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.discordStartBtn.Location = new System.Drawing.Point(6, 25);
+            //
+            this.discordStartBtn.BackColor = System.Drawing.Color.FromArgb(63, 111, 210);
+            this.discordStartBtn.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.discordStartBtn.FlatAppearance.BorderSize = 0;
+            this.discordStartBtn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.discordStartBtn.Font = new System.Drawing.Font("Segoe UI Semibold", 9.5F, System.Drawing.FontStyle.Bold);
+            this.discordStartBtn.ForeColor = System.Drawing.Color.White;
+            this.discordStartBtn.Location = new System.Drawing.Point(20, 56);
             this.discordStartBtn.Name = "discordStartBtn";
-            this.discordStartBtn.Size = new System.Drawing.Size(183, 51);
-            this.discordStartBtn.TabIndex = 0;
+            this.discordStartBtn.Size = new System.Drawing.Size(166, 46);
+            this.discordStartBtn.TabIndex = 1;
             this.discordStartBtn.Text = "Start Discord";
-            this.discordStartBtn.UseVisualStyleBackColor = true;
+            this.discordStartBtn.UseVisualStyleBackColor = false;
             this.discordStartBtn.Click += new System.EventHandler(this.discordStartBtn_Click);
-            // 
+            //
             // discordStopBtn
-            // 
-            this.discordStopBtn.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.discordStopBtn.Location = new System.Drawing.Point(6, 82);
+            //
+            this.discordStopBtn.BackColor = System.Drawing.Color.FromArgb(239, 244, 253);
+            this.discordStopBtn.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.discordStopBtn.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(215, 225, 243);
+            this.discordStopBtn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.discordStopBtn.Font = new System.Drawing.Font("Segoe UI Semibold", 9.5F, System.Drawing.FontStyle.Bold);
+            this.discordStopBtn.ForeColor = System.Drawing.Color.FromArgb(52, 82, 136);
+            this.discordStopBtn.Location = new System.Drawing.Point(198, 56);
             this.discordStopBtn.Name = "discordStopBtn";
-            this.discordStopBtn.Size = new System.Drawing.Size(183, 51);
-            this.discordStopBtn.TabIndex = 1;
+            this.discordStopBtn.Size = new System.Drawing.Size(166, 46);
+            this.discordStopBtn.TabIndex = 2;
             this.discordStopBtn.Text = "Stop Discord";
-            this.discordStopBtn.UseVisualStyleBackColor = true;
+            this.discordStopBtn.UseVisualStyleBackColor = false;
             this.discordStopBtn.Click += new System.EventHandler(this.discordStopBtn_Click);
-            // 
-            // groupBox3
-            // 
-            this.groupBox3.Controls.Add(this.lesLabel);
-            this.groupBox3.Location = new System.Drawing.Point(12, 284);
-            this.groupBox3.Name = "groupBox3";
-            this.groupBox3.Size = new System.Drawing.Size(776, 191);
-            this.groupBox3.TabIndex = 3;
-            this.groupBox3.TabStop = false;
-            this.groupBox3.Text = "Huidige les";
-            // 
+            //
+            // discordStatusLabel
+            //
+            this.discordStatusLabel.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.discordStatusLabel.ForeColor = System.Drawing.Color.FromArgb(85, 98, 119);
+            this.discordStatusLabel.Location = new System.Drawing.Point(390, 64);
+            this.discordStatusLabel.Name = "discordStatusLabel";
+            this.discordStatusLabel.Size = new System.Drawing.Size(340, 34);
+            this.discordStatusLabel.TabIndex = 3;
+            this.discordStatusLabel.Text = "Discord-activiteit staat uit";
+            this.discordStatusLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            //
+            // lessonPanel
+            //
+            this.lessonPanel.BackColor = System.Drawing.Color.White;
+            this.lessonPanel.Controls.Add(this.lessonHeadingLabel);
+            this.lessonPanel.Controls.Add(this.roosterStatusLabel);
+            this.lessonPanel.Controls.Add(this.lesLabel);
+            this.lessonPanel.Location = new System.Drawing.Point(24, 324);
+            this.lessonPanel.Name = "lessonPanel";
+            this.lessonPanel.Size = new System.Drawing.Size(760, 292);
+            this.lessonPanel.TabIndex = 2;
+            //
+            // lessonHeadingLabel
+            //
+            this.lessonHeadingLabel.Font = new System.Drawing.Font("Segoe UI Semibold", 13F, System.Drawing.FontStyle.Bold);
+            this.lessonHeadingLabel.ForeColor = System.Drawing.Color.FromArgb(28, 39, 58);
+            this.lessonHeadingLabel.Location = new System.Drawing.Point(20, 15);
+            this.lessonHeadingLabel.Name = "lessonHeadingLabel";
+            this.lessonHeadingLabel.Size = new System.Drawing.Size(250, 29);
+            this.lessonHeadingLabel.TabIndex = 0;
+            this.lessonHeadingLabel.Text = "Je rooster";
+            //
+            // roosterStatusLabel
+            //
+            this.roosterStatusLabel.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.roosterStatusLabel.ForeColor = System.Drawing.Color.FromArgb(85, 98, 119);
+            this.roosterStatusLabel.Location = new System.Drawing.Point(22, 48);
+            this.roosterStatusLabel.Name = "roosterStatusLabel";
+            this.roosterStatusLabel.Size = new System.Drawing.Size(710, 24);
+            this.roosterStatusLabel.TabIndex = 1;
+            this.roosterStatusLabel.Text = "Rooster wordt geladen...";
+            //
             // lesLabel
-            // 
-            this.lesLabel.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.lesLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lesLabel.Location = new System.Drawing.Point(3, 18);
+            //
+            this.lesLabel.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.lesLabel.ForeColor = System.Drawing.Color.FromArgb(47, 59, 79);
+            this.lesLabel.Location = new System.Drawing.Point(22, 82);
             this.lesLabel.Name = "lesLabel";
-            this.lesLabel.Size = new System.Drawing.Size(770, 170);
-            this.lesLabel.TabIndex = 0;
-            this.lesLabel.Text = "Je hebt nu PROJECT in T3.43\r\nDoor MRT Meerten, Griffioen\r\nVan 12:45 tot 13:45\r\nNo" +
-    "titie: dit laat niks zien zonder notitie\r\nRefresht over: 3 minuten en 32 seconde" +
-    "n";
-            // 
+            this.lesLabel.Size = new System.Drawing.Size(710, 192);
+            this.lesLabel.TabIndex = 2;
+            this.lesLabel.Text = "Je rooster wordt opgehaald...";
+            //
             // MainWindow
-            // 
+            //
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 487);
-            this.Controls.Add(this.groupBox3);
-            this.Controls.Add(this.groupBox2);
-            this.Controls.Add(this.groupBox1);
+            this.BackColor = System.Drawing.Color.FromArgb(245, 247, 251);
+            this.ClientSize = new System.Drawing.Size(808, 638);
+            this.Controls.Add(this.lessonPanel);
+            this.Controls.Add(this.discordPanel);
+            this.Controls.Add(this.profilePanel);
+            this.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.Icon = global::OsirisDiscordActivity.Properties.Resources.Favicon;
+            this.MinimumSize = new System.Drawing.Size(840, 700);
             this.Name = "MainWindow";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Osiris Discord Activity";
             this.FormClosed += new System.Windows.Forms.FormClosedEventHandler(this.OnFormClosed);
-            this.groupBox1.ResumeLayout(false);
-            this.groupBox1.PerformLayout();
+            this.profilePanel.ResumeLayout(false);
+            this.discordPanel.ResumeLayout(false);
+            this.lessonPanel.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.osirisPfp)).EndInit();
-            this.groupBox2.ResumeLayout(false);
-            this.groupBox3.ResumeLayout(false);
             this.ResumeLayout(false);
-
         }
 
         #endregion
-
-        private System.Windows.Forms.GroupBox groupBox1;
-        private System.Windows.Forms.Label osirisInfoLabel;
-        private System.Windows.Forms.PictureBox osirisPfp;
-        private System.Windows.Forms.GroupBox groupBox2;
-        private System.Windows.Forms.Button discordStopBtn;
-        private System.Windows.Forms.Button discordStartBtn;
-        private System.Windows.Forms.GroupBox groupBox3;
-        private System.Windows.Forms.Label lesLabel;
     }
 }

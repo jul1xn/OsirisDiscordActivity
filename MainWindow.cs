@@ -15,6 +15,8 @@ namespace OsirisDiscordActivity
         private readonly DiscordStatus discord;
 
         private bool discordEnabled;
+        private bool loadingRooster;
+        private bool discordOperationInProgress;
 
         private Les currentLes;
         private RoosterResponse rooster;
@@ -45,7 +47,9 @@ namespace OsirisDiscordActivity
 
             lesLabel.Text = "Laden...";
 
-            // Rooster ophalen
+            roosterStatusLabel.Text = "Rooster laden...";
+
+            // Rooster ophalen; de timer blijft daarna ook werken wanneer het venster verborgen is.
             _ = GetRooster();
 
             // Timer starten
@@ -54,6 +58,13 @@ namespace OsirisDiscordActivity
 
         private async Task GetRooster()
         {
+            if (loadingRooster)
+                return;
+
+            loadingRooster = true;
+            roosterStatusLabel.Text = "Rooster laden...";
+            UpdateDiscordBtns();
+
             try
             {
                 rooster = await handler.GetRooster();
@@ -61,16 +72,26 @@ namespace OsirisDiscordActivity
                 if (rooster == null)
                 {
                     currentLes = null;
-                    lesLabel.Text = "Rooster kon niet worden geladen.";
+                    nextRefresh = DateTime.Now.AddMinutes(5);
+                    lesLabel.Text = "Het rooster kon niet worden geladen.\nControleer je verbinding en probeer het straks opnieuw.";
+                    roosterStatusLabel.Text = "Laden mislukt · nieuwe poging over 5 minuten";
                     return;
                 }
 
                 UpdateLes();
+                roosterStatusLabel.Text = $"Rooster bijgewerkt om {DateTime.Now.ToString("HH:mm")}";
             }
             catch (Exception ex)
             {
                 currentLes = null;
-                lesLabel.Text = $"Fout bij laden rooster:\n{ex.Message}";
+                nextRefresh = DateTime.Now.AddMinutes(5);
+                lesLabel.Text = "Het rooster kon niet worden geladen.\nControleer je verbinding en probeer het straks opnieuw.";
+                roosterStatusLabel.Text = $"Laden mislukt: {ex.Message}";
+            }
+            finally
+            {
+                loadingRooster = false;
+                UpdateDiscordBtns();
             }
         }
 
@@ -199,16 +220,14 @@ namespace OsirisDiscordActivity
 
         private async void RefreshTimer_Tick(object sender, EventArgs e)
         {
+            if (loadingRooster)
+                return;
+
             TimeSpan resterend = nextRefresh - DateTime.Now;
 
             if (resterend <= TimeSpan.Zero)
             {
-                refreshTimer.Stop();
-
                 await GetRooster();
-
-                refreshTimer.Start();
-
                 return;
             }
 
@@ -375,8 +394,9 @@ namespace OsirisDiscordActivity
 
         private void UpdateDiscordBtns()
         {
-            discordStartBtn.Enabled = !discordEnabled;
-            discordStopBtn.Enabled = discordEnabled;
+            bool canChangeState = !discordOperationInProgress && !loadingRooster;
+            discordStartBtn.Enabled = canChangeState && !discordEnabled;
+            discordStopBtn.Enabled = canChangeState && discordEnabled;
         }
 
         private void OnFormClosed(object sender, FormClosedEventArgs e)
@@ -389,20 +409,63 @@ namespace OsirisDiscordActivity
 
         private void discordStartBtn_Click(object sender, EventArgs e)
         {
-            discord.Start();
-            discordEnabled = true;
+            StartDiscord();
+        }
 
-            UpdateLes();
+        public void StartDiscord()
+        {
+            if (discordEnabled || discordOperationInProgress)
+                return;
 
+            discordOperationInProgress = true;
+            discordStatusLabel.Text = "Discord verbinden...";
             UpdateDiscordBtns();
+            try
+            {
+                discord.Start();
+                discordEnabled = true;
+                discordStatusLabel.Text = "Discord-activiteit staat aan";
+                UpdateLes();
+            }
+            catch (Exception ex)
+            {
+                discordStatusLabel.Text = $"Discord starten mislukt: {ex.Message}";
+            }
+            finally
+            {
+                discordOperationInProgress = false;
+                UpdateDiscordBtns();
+            }
         }
 
         private void discordStopBtn_Click(object sender, EventArgs e)
         {
-            discord.Stop();
-            discordEnabled = false;
+            StopDiscord();
+        }
 
+        public void StopDiscord()
+        {
+            if (!discordEnabled || discordOperationInProgress)
+                return;
+
+            discordOperationInProgress = true;
+            discordStatusLabel.Text = "Discord-activiteit stoppen...";
             UpdateDiscordBtns();
+            try
+            {
+                discord.Stop();
+                discordEnabled = false;
+                discordStatusLabel.Text = "Discord-activiteit staat uit";
+            }
+            catch (Exception ex)
+            {
+                discordStatusLabel.Text = $"Discord stoppen mislukt: {ex.Message}";
+            }
+            finally
+            {
+                discordOperationInProgress = false;
+                UpdateDiscordBtns();
+            }
         }
     }
 }

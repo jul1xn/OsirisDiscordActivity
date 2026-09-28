@@ -1,103 +1,157 @@
-﻿namespace OsirisDiscordActivity
+namespace OsirisDiscordActivity
 {
     partial class LoginScreen
     {
-        /// <summary>
-        /// Required designer variable.
-        /// </summary>
         private System.ComponentModel.IContainer components = null;
+        private System.Windows.Forms.Panel cardPanel;
+        private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.Label subtitleLabel;
+        private System.Windows.Forms.Label tokenCaptionLabel;
+        private System.Windows.Forms.TextBox inputField;
+        private System.Windows.Forms.Button loginBtn;
+        private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.Button helpBtn;
 
-        /// <summary>
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
-            {
                 components.Dispose();
-            }
             base.Dispose(disposing);
         }
 
         #region Windows Form Designer generated code
 
-        /// <summary>
-        /// Required method for Designer support - do not modify
-        /// the contents of this method with the code editor.
-        /// </summary>
         private void InitializeComponent()
         {
+            this.cardPanel = new System.Windows.Forms.Panel();
+            this.label1 = new System.Windows.Forms.Label();
+            this.subtitleLabel = new System.Windows.Forms.Label();
+            this.tokenCaptionLabel = new System.Windows.Forms.Label();
             this.inputField = new System.Windows.Forms.TextBox();
             this.loginBtn = new System.Windows.Forms.Button();
-            this.label1 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
+            this.helpBtn = new System.Windows.Forms.Button();
+            this.cardPanel.SuspendLayout();
             this.SuspendLayout();
-            // 
-            // inputField
-            // 
-            this.inputField.Font = new System.Drawing.Font("Microsoft Sans Serif", 16.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.inputField.Location = new System.Drawing.Point(118, 155);
-            this.inputField.Name = "inputField";
-            this.inputField.Size = new System.Drawing.Size(314, 38);
-            this.inputField.TabIndex = 0;
-            // 
-            // loginBtn
-            // 
-            this.loginBtn.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.loginBtn.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.loginBtn.Location = new System.Drawing.Point(189, 251);
-            this.loginBtn.Name = "loginBtn";
-            this.loginBtn.Size = new System.Drawing.Size(177, 72);
-            this.loginBtn.TabIndex = 1;
-            this.loginBtn.Text = "Inloggen";
-            this.loginBtn.UseVisualStyleBackColor = true;
-            this.loginBtn.Click += new System.EventHandler(this.loginBtn_Click);
-            // 
+            //
+            // cardPanel
+            //
+            this.cardPanel.BackColor = System.Drawing.Color.White;
+            this.cardPanel.Controls.Add(this.label1);
+            this.cardPanel.Controls.Add(this.subtitleLabel);
+            this.cardPanel.Controls.Add(this.tokenCaptionLabel);
+            this.cardPanel.Controls.Add(this.inputField);
+            this.cardPanel.Controls.Add(this.loginBtn);
+            this.cardPanel.Controls.Add(this.helpBtn);
+            this.cardPanel.Controls.Add(this.label2);
+            this.cardPanel.Location = new System.Drawing.Point(30, 30);
+            this.cardPanel.Name = "cardPanel";
+            this.cardPanel.Size = new System.Drawing.Size(644, 322);
+            this.cardPanel.TabIndex = 0;
+            //
             // label1
-            // 
-            this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 25.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(40, 51);
+            //
+            this.label1.Font = new System.Drawing.Font("Segoe UI Semibold", 22F, System.Drawing.FontStyle.Bold);
+            this.label1.ForeColor = System.Drawing.Color.FromArgb(28, 39, 58);
+            this.label1.Location = new System.Drawing.Point(32, 26);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(456, 51);
-            this.label1.TabIndex = 2;
-            this.label1.Text = "Voer je osiris token in";
-            // 
+            this.label1.Size = new System.Drawing.Size(576, 45);
+            this.label1.TabIndex = 0;
+            this.label1.Text = "Welkom bij Osiris Discord Activity";
+            //
+            // subtitleLabel
+            //
+            this.subtitleLabel.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.subtitleLabel.ForeColor = System.Drawing.Color.FromArgb(85, 98, 119);
+            this.subtitleLabel.Location = new System.Drawing.Point(35, 75);
+            this.subtitleLabel.Name = "subtitleLabel";
+            this.subtitleLabel.Size = new System.Drawing.Size(570, 42);
+            this.subtitleLabel.TabIndex = 1;
+            this.subtitleLabel.Text = "Log in met je persoonlijke Osiris-token om je rooster als Discord-activiteit te tonen.";
+            //
+            // tokenCaptionLabel
+            //
+            this.tokenCaptionLabel.Font = new System.Drawing.Font("Segoe UI Semibold", 9.5F, System.Drawing.FontStyle.Bold);
+            this.tokenCaptionLabel.ForeColor = System.Drawing.Color.FromArgb(47, 59, 79);
+            this.tokenCaptionLabel.Location = new System.Drawing.Point(35, 137);
+            this.tokenCaptionLabel.Name = "tokenCaptionLabel";
+            this.tokenCaptionLabel.Size = new System.Drawing.Size(570, 24);
+            this.tokenCaptionLabel.TabIndex = 2;
+            this.tokenCaptionLabel.Text = "Osiris-token";
+            //
+            // inputField
+            //
+            this.inputField.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.inputField.Font = new System.Drawing.Font("Segoe UI", 11F);
+            this.inputField.Location = new System.Drawing.Point(35, 165);
+            this.inputField.Name = "inputField";
+            this.inputField.Size = new System.Drawing.Size(570, 32);
+            this.inputField.TabIndex = 3;
+            this.inputField.WordWrap = false;
+            //
+            // loginBtn
+            //
+            this.loginBtn.BackColor = System.Drawing.Color.FromArgb(63, 111, 210);
+            this.loginBtn.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.loginBtn.FlatAppearance.BorderSize = 0;
+            this.loginBtn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.loginBtn.Font = new System.Drawing.Font("Segoe UI Semibold", 10F, System.Drawing.FontStyle.Bold);
+            this.loginBtn.ForeColor = System.Drawing.Color.White;
+            this.loginBtn.Location = new System.Drawing.Point(35, 218);
+            this.loginBtn.Name = "loginBtn";
+            this.loginBtn.Size = new System.Drawing.Size(180, 44);
+            this.loginBtn.TabIndex = 4;
+            this.loginBtn.Text = "Inloggen";
+            this.loginBtn.UseVisualStyleBackColor = false;
+            this.loginBtn.Click += new System.EventHandler(this.loginBtn_Click);
+            //
+            // helpBtn
+            //
+            this.helpBtn.BackColor = System.Drawing.Color.FromArgb(239, 244, 253);
+            this.helpBtn.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.helpBtn.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(215, 225, 243);
+            this.helpBtn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.helpBtn.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.helpBtn.ForeColor = System.Drawing.Color.FromArgb(52, 82, 136);
+            this.helpBtn.Location = new System.Drawing.Point(227, 218);
+            this.helpBtn.Name = "helpBtn";
+            this.helpBtn.Size = new System.Drawing.Size(176, 44);
+            this.helpBtn.TabIndex = 5;
+            this.helpBtn.Text = "Token uitleg";
+            this.helpBtn.UseVisualStyleBackColor = false;
+            this.helpBtn.Click += new System.EventHandler(this.helpBtn_Click);
+            //
             // label2
-            // 
-            this.label2.AutoSize = true;
-            this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 48F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label2.Location = new System.Drawing.Point(102, 120);
+            //
+            this.label2.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.label2.ForeColor = System.Drawing.Color.FromArgb(52, 82, 136);
+            this.label2.Location = new System.Drawing.Point(35, 274);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(333, 91);
-            this.label2.TabIndex = 3;
-            this.label2.Text = "Laden...";
+            this.label2.Size = new System.Drawing.Size(570, 30);
+            this.label2.TabIndex = 6;
+            this.label2.Text = "";
             this.label2.Visible = false;
-            // 
+            //
             // LoginScreen
-            // 
+            //
+            this.AcceptButton = this.loginBtn;
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(543, 373);
-            this.Controls.Add(this.label2);
-            this.Controls.Add(this.label1);
-            this.Controls.Add(this.loginBtn);
-            this.Controls.Add(this.inputField);
+            this.BackColor = System.Drawing.Color.FromArgb(245, 247, 251);
+            this.ClientSize = new System.Drawing.Size(704, 382);
+            this.Controls.Add(this.cardPanel);
+            this.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.Icon = global::OsirisDiscordActivity.Properties.Resources.Favicon;
+            this.MaximumSize = new System.Drawing.Size(720, 430);
+            this.MinimumSize = new System.Drawing.Size(720, 430);
             this.Name = "LoginScreen";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "Login in Orisis";
+            this.Text = "Osiris Discord Activity";
+            this.cardPanel.ResumeLayout(false);
+            this.cardPanel.PerformLayout();
             this.ResumeLayout(false);
-            this.PerformLayout();
-
         }
 
         #endregion
-
-        private System.Windows.Forms.TextBox inputField;
-        private System.Windows.Forms.Button loginBtn;
-        private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.Label label2;
     }
 }
-

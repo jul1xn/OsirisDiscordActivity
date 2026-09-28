@@ -13,66 +13,115 @@ namespace OsirisDiscordActivity
 {
     public partial class LoginScreen : Form
     {
+        private OsirisTokenHelp help;
         private readonly OsirisHandler handler;
+        private readonly Action<Gebruiker> onLoginSucceeded;
+        private bool isBusy;
 
-        public LoginScreen(OsirisHandler handler)
+        public LoginScreen(OsirisHandler handler, Action<Gebruiker> onLoginSucceeded)
         {
             InitializeComponent();
             this.handler = handler;
+            this.onLoginSucceeded = onLoginSucceeded;
+            this.help = new OsirisTokenHelp();
 
-            TokenCheck();
+            Shown += LoginScreen_Shown;
         }
 
-        private async void TokenCheck()
+        private async void LoginScreen_Shown(object sender, EventArgs e)
         {
             string token = TokenStorage.LoadToken();
-            if (token != null)
+            if (string.IsNullOrWhiteSpace(token))
+                return;
+
+            inputField.Visible = false;
+            loginBtn.Visible = false;
+            helpBtn.Visible = false;
+            SetBusy(true, "Opgeslagen token controleren...");
+
+            try
             {
-                label2.Visible = true;
-                label1.Visible = false;
-                inputField.Visible = false;
-                loginBtn.Visible = false;
-                try
+                Gebruiker gebruiker = await handler.LoginWithToken(token);
+                if (gebruiker != null)
                 {
-                    Gebruiker gebruiker = await handler.LoginWithToken(token);
                     LoadMain(gebruiker);
+                    return;
                 }
-                catch
-                {
-                    // Token is invalid or expired, do nothing and let the user log in manually
-                    label1.Visible = true;
-                    inputField.Visible = true;
-                    loginBtn.Visible = true;
-                }
+
+                ShowLoginFields("Je opgeslagen token werkt niet meer. Voer een nieuwe token in.");
+            }
+            catch (Exception ex)
+            {
+                ShowLoginFields($"Inloggen is niet gelukt: {ex.Message}");
             }
         }
 
         private async void loginBtn_Click(object sender, EventArgs e)
         {
+            if (isBusy)
+                return;
+
             string token = inputField.Text.Trim();
-            if (string.IsNullOrEmpty(token)) return;
-
-            Gebruiker gebruiker = await handler.LoginWithToken(token);
-            if (gebruiker != null)
+            if (string.IsNullOrEmpty(token))
             {
-                // Save token
-                TokenStorage.SaveToken(token);
-
-                MessageBox.Show($"Login geslaagd! Klik op OK om door te gaan.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                LoadMain(gebruiker);
+                SetBusy(false, "Vul eerst je Osiris-token in.");
+                inputField.Focus();
+                return;
             }
-            else
+
+            SetBusy(true, "Token controleren...");
+            try
             {
-                MessageBox.Show("Login failed. Check je token en probeer het opnieuw.", "Fout", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                Gebruiker gebruiker = await handler.LoginWithToken(token);
+                if (gebruiker != null)
+                {
+                    TokenStorage.SaveToken(token);
+                    LoadMain(gebruiker);
+                }
+                else
+                {
+                    SetBusy(false, "Token niet geldig. Controleer de waarde en probeer het opnieuw.");
+                    inputField.Focus();
+                }
+            }
+            catch (Exception ex)
+            {
+                SetBusy(false, $"Inloggen is niet gelukt: {ex.Message}");
             }
         }
 
         private void LoadMain(Gebruiker gebruiker)
         {
-            Hide();
-            MainWindow mainWindow = new MainWindow(handler, gebruiker);
-            mainWindow.ShowDialog();
-            Close();
+            onLoginSucceeded?.Invoke(gebruiker);
+        }
+
+        private void ShowLoginFields(string status = null)
+        {
+            label1.Visible = true;
+            inputField.Visible = true;
+            loginBtn.Visible = true;
+            helpBtn.Visible = true;
+            SetBusy(false, status);
+        }
+
+        private void SetBusy(bool busy, string status)
+        {
+            isBusy = busy;
+            inputField.Enabled = !busy;
+            loginBtn.Enabled = !busy;
+            helpBtn.Enabled = !busy;
+            loginBtn.Text = busy ? "Even wachten..." : "Inloggen";
+            label2.Text = status ?? string.Empty;
+            label2.Visible = !string.IsNullOrWhiteSpace(status);
+        }
+
+        private void helpBtn_Click(object sender, EventArgs e)
+        {
+            if (help == null || help.IsDisposed)
+            {
+                help = new OsirisTokenHelp();
+            }
+            help.ShowDialog(this);
         }
     }
 }

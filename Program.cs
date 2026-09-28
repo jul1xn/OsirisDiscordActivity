@@ -18,7 +18,7 @@ namespace OsirisDiscordActivity
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new LoginScreen(handler));
+            Application.Run(new BackgroundHandler(handler));
         }
     }
 }
