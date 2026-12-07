@@ -61,32 +61,47 @@ namespace OsirisDiscordActivity
             if (isBusy)
                 return;
 
+            string schoolSubdomain = schoolField.Text.Trim();
             string token = inputField.Text.Trim();
-            if (string.IsNullOrEmpty(token))
+
+            if (string.IsNullOrWhiteSpace(schoolSubdomain))
+            {
+                SetBusy(false, "Vul eerst het school-subdomein in.");
+                schoolField.Focus();
+                return;
+            }
+
+            if (string.IsNullOrWhiteSpace(token))
             {
                 SetBusy(false, "Vul eerst je Osiris-token in.");
                 inputField.Focus();
                 return;
             }
 
-            SetBusy(true, "Token controleren...");
+            SetBusy(true, "Gegevens controleren...");
+
             try
             {
+                handler.SetSchoolSubdomain(schoolSubdomain);
+
                 Gebruiker gebruiker = await handler.LoginWithToken(token);
+
                 if (gebruiker != null)
                 {
+                    SchoolStorage.SaveSchool(schoolSubdomain);
                     TokenStorage.SaveToken(token);
                     LoadMain(gebruiker);
                 }
                 else
                 {
-                    SetBusy(false, "Token niet geldig. Controleer de waarde en probeer het opnieuw.");
+                    SetBusy(false, "De combinatie van school-subdomein en token is niet geldig.");
                     inputField.Focus();
                 }
             }
             catch (Exception ex)
             {
-                SetBusy(false, $"Inloggen is niet gelukt: {ex.Message}");
+                SetBusy(false, ex.Message);
+                schoolField.Focus();
             }
         }
 
@@ -98,18 +113,25 @@ namespace OsirisDiscordActivity
         private void ShowLoginFields(string status = null)
         {
             label1.Visible = true;
+            schoolCaptionLabel.Visible = true;
+            schoolField.Visible = true;
+            tokenCaptionLabel.Visible = true;
             inputField.Visible = true;
             loginBtn.Visible = true;
             helpBtn.Visible = true;
+
             SetBusy(false, status);
         }
 
         private void SetBusy(bool busy, string status)
         {
             isBusy = busy;
+
+            schoolField.Enabled = !busy;
             inputField.Enabled = !busy;
             loginBtn.Enabled = !busy;
             helpBtn.Enabled = !busy;
+
             loginBtn.Text = busy ? "Even wachten..." : "Inloggen";
             label2.Text = status ?? string.Empty;
             label2.Visible = !string.IsNullOrWhiteSpace(status);

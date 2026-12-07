@@ -137,7 +137,10 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="BackgroundHandler.cs" />
+    <Compile Include="C# LoginScreen.cs" />
+    <Compile Include="C# LoginScreen.Designer.cs" />
     <Compile Include="Program.cs" />
+    <Compile Include="SchoolStorage.cs" />
     <Compile Include="StartupManager.cs" />
     <Compile Include="Data\Gebruiker.cs" />
     <Compile Include="Data\Rooster.cs" />

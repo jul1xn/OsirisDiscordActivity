@@ -93,6 +93,12 @@
         }
         "Entry"
         {
+        "MsmKey" = "8:_293D9238C91E4727B99183E805BD2A0E"
+        "OwnerKey" = "8:_UNDEFINED"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
         "MsmKey" = "8:_2AF4892C81919C97434C8F9B73D215B1"
         "OwnerKey" = "8:_7489D28BE1A652C511F752BBF8C32EA0"
         "MsmSig" = "8:_UNDEFINED"
@@ -382,12 +388,6 @@
         "Entry"
         {
         "MsmKey" = "8:_UNDEFINED"
-        "OwnerKey" = "8:_A5F717245FD6F2E85037AD2796D9CA9B"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_UNDEFINED"
         "OwnerKey" = "8:_105659C35B1443C5A4CA76CC3727B612"
         "MsmSig" = "8:_UNDEFINED"
         }
@@ -511,6 +511,12 @@
         "OwnerKey" = "8:_F1482D7FD3DDF95F3408AAAB25CFF0DA"
         "MsmSig" = "8:_UNDEFINED"
         }
+        "Entry"
+        {
+        "MsmKey" = "8:_UNDEFINED"
+        "OwnerKey" = "8:_A5F717245FD6F2E85037AD2796D9CA9B"
+        "MsmSig" = "8:_UNDEFINED"
+        }
     }
     "Configurations"
     {
@@ -529,6 +535,14 @@
         "PrivateKeyFile" = "8:"
         "TimeStampServer" = "8:"
         "InstallerBootstrapper" = "3:2"
+            "BootstrapperCfg:{63ACBE69-63AA-4F98-B2B6-99F9E24495F2}"
+            {
+            "Enabled" = "11:TRUE"
+            "PromptEnabled" = "11:TRUE"
+            "PrerequisitesLocation" = "2:1"
+            "Url" = "8:"
+            "ComponentsUrl" = "8:"
+            }
         }
         "Release"
         {
@@ -545,6 +559,14 @@
         "PrivateKeyFile" = "8:"
         "TimeStampServer" = "8:"
         "InstallerBootstrapper" = "3:2"
+            "BootstrapperCfg:{63ACBE69-63AA-4F98-B2B6-99F9E24495F2}"
+            {
+            "Enabled" = "11:TRUE"
+            "PromptEnabled" = "11:TRUE"
+            "PrerequisitesLocation" = "2:1"
+            "Url" = "8:"
+            "ComponentsUrl" = "8:"
+            }
         }
     }
     "Deployable"
@@ -696,6 +718,26 @@
             "Register" = "3:1"
             "Exclude" = "11:FALSE"
             "IsDependency" = "11:TRUE"
+            "IsolateTo" = "8:"
+            }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_293D9238C91E4727B99183E805BD2A0E"
+            {
+            "SourcePath" = "8:..\\favicon.ico"
+            "TargetName" = "8:favicon.ico"
+            "Tag" = "8:"
+            "Folder" = "8:_F3B0E67015CE4ED6ABBE5A1B1356BBE9"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
             "IsolateTo" = "8:"
             }
             "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_2AF4892C81919C97434C8F9B73D215B1"
@@ -1280,9 +1322,9 @@
         "Product"
         {
         "Name" = "8:Microsoft Visual Studio"
-        "ProductName" = "8:OsirisDiscordActivity.Setup"
+        "ProductName" = "8:Osiris Discord Activity"
         "ProductCode" = "8:{102833D5-241F-4A8E-B923-655098B3C799}"
-        "PackageCode" = "8:{D4541DB9-5C03-4B03-8007-8E5A609A36F7}"
+        "PackageCode" = "8:{FD71A148-E953-42A7-92DE-65E5B30CFD88}"
         "UpgradeCode" = "8:{B65A8FDD-EF02-4C04-9B85-FA464AF8E518}"
         "AspNetVersion" = "8:"
         "RestartWWWService" = "11:FALSE"
@@ -1293,12 +1335,12 @@
         "Manufacturer" = "8:Julian"
         "ARPHELPTELEPHONE" = "8:"
         "ARPHELPLINK" = "8:"
-        "Title" = "8:OsirisDiscordActivity.Setup"
+        "Title" = "8:Osiris Discord Activity Installer"
         "Subject" = "8:"
         "ARPCONTACT" = "8:Julian"
         "Keywords" = "8:"
         "ARPCOMMENTS" = "8:"
-        "ARPURLINFOABOUT" = "8:"
+        "ARPURLINFOABOUT" = "8:https://prowser.nl/"
         "ARPPRODUCTICON" = "8:"
         "ARPIconIndex" = "3:0"
         "SearchPath" = "8:"
@@ -1402,6 +1444,34 @@
         }
         "Shortcut"
         {
+            "{970C0BB2-C7D0-45D7-ABFA-7EC378858BC0}:_0119A85EC0C7487D936D63C2AC83C745"
+            {
+            "Name" = "8:Osiris Discord Activity"
+            "Arguments" = "8:"
+            "Description" = "8:"
+            "ShowCmd" = "3:1"
+            "IconIndex" = "3:0"
+            "Transitive" = "11:FALSE"
+            "Target" = "8:_105659C35B1443C5A4CA76CC3727B612"
+            "Folder" = "8:_073E27D8F68F45648D477ECCF4572FFA"
+            "WorkingFolder" = "8:_F3B0E67015CE4ED6ABBE5A1B1356BBE9"
+            "Icon" = "8:_293D9238C91E4727B99183E805BD2A0E"
+            "Feature" = "8:"
+            }
+            "{970C0BB2-C7D0-45D7-ABFA-7EC378858BC0}:_A2A3ED4C0C904602AEC303B683A9C254"
+            {
+            "Name" = "8:Osiris Discord Activity"
+            "Arguments" = "8:"
+            "Description" = "8:"
+            "ShowCmd" = "3:1"
+            "IconIndex" = "3:0"
+            "Transitive" = "11:FALSE"
+            "Target" = "8:_105659C35B1443C5A4CA76CC3727B612"
+            "Folder" = "8:_255031D525C5402D99D08846D48E7BDB"
+            "WorkingFolder" = "8:_F3B0E67015CE4ED6ABBE5A1B1356BBE9"
+            "Icon" = "8:_293D9238C91E4727B99183E805BD2A0E"
+            "Feature" = "8:"
+            }
         }
         "UserInterface"
         {
