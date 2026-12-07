@@ -2,7 +2,7 @@ using System;
 using System.IO;
 using System.Reflection;
 
-namespace OsirisDiscordActivity
+namespace OsirisDiscordActivity.Scripts
 {
     public static class SchoolStorage
     {

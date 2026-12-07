@@ -8,7 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace OsirisDiscordActivity
+namespace OsirisDiscordActivity.Forms
 {
     public partial class OsirisTokenHelp : Form
     {

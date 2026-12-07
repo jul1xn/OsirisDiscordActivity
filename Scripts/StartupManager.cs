@@ -2,7 +2,7 @@ using Microsoft.Win32;
 using System;
 using System.Windows.Forms;
 
-namespace OsirisDiscordActivity
+namespace OsirisDiscordActivity.Scripts
 {
     internal static class StartupManager
     {

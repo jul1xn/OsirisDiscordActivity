@@ -6,7 +6,7 @@ using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using OsirisDiscordActivity.Data;
 
-namespace OsirisDiscordActivity
+namespace OsirisDiscordActivity.Scripts
 {
     public class OsirisHandler
     {

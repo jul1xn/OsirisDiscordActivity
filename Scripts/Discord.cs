@@ -3,7 +3,7 @@ using System.Linq;
 using DiscordRPC;
 using OsirisDiscordActivity.Data;
 
-namespace OsirisDiscordActivity
+namespace OsirisDiscordActivity.Scripts
 {
     public class DiscordStatus
     {

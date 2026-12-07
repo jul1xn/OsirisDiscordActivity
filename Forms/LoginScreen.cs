@@ -8,8 +8,9 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using OsirisDiscordActivity.Data;
+using OsirisDiscordActivity.Scripts;
 
-namespace OsirisDiscordActivity
+namespace OsirisDiscordActivity.Forms
 {
     public partial class LoginScreen : Form
     {

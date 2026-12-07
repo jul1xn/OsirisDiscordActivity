@@ -1,4 +1,4 @@
-namespace OsirisDiscordActivity
+namespace OsirisDiscordActivity.Forms
 {
     partial class OsirisTokenHelp
     {

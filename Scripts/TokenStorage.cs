@@ -4,7 +4,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Reflection;
 
-namespace OsirisDiscordActivity
+namespace OsirisDiscordActivity.Scripts
 {
     public static class TokenStorage
     {

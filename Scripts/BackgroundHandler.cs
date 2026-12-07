@@ -1,8 +1,9 @@
 using System;
 using System.Windows.Forms;
 using OsirisDiscordActivity.Data;
+using OsirisDiscordActivity.Forms;
 
-namespace OsirisDiscordActivity
+namespace OsirisDiscordActivity.Scripts
 {
     /// <summary>
     /// Owns the process lifetime while the app is running in the notification area.
