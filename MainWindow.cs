@@ -467,5 +467,11 @@ namespace OsirisDiscordActivity
                 UpdateDiscordBtns();
             }
         }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            TokenStorage.DeleteToken();
+            Application.Restart();
+        }
     }
 }

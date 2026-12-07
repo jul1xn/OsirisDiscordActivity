@@ -13,6 +13,14 @@ namespace OsirisDiscordActivity
             Assembly.GetExecutingAssembly().GetName().Name,
             "token.dat");
 
+        public static void DeleteToken()
+        {
+            if (File.Exists(TokenFilePath))
+            {
+                File.Delete(TokenFilePath);
+            }
+        }
+
         public static void SaveToken(string token)
         {
             Directory.CreateDirectory(Path.GetDirectoryName(TokenFilePath));

@@ -12,21 +12,37 @@ namespace OsirisDiscordActivity
         private readonly OsirisHandler osirisHandler;
         private readonly NotifyIcon trayIcon;
         private readonly ContextMenuStrip contextMenu;
+        private readonly ToolStripMenuItem startupMenuItem;
+        private readonly bool startInTray;
+
         private LoginScreen loginScreen;
         private MainWindow mainWindow;
         private bool exiting;
 
-        public BackgroundHandler(OsirisHandler osirisHandler)
+        public BackgroundHandler(OsirisHandler osirisHandler, bool startInTray)
         {
             this.osirisHandler = osirisHandler;
+            this.startInTray = startInTray;
 
             contextMenu = new ContextMenuStrip();
+
             contextMenu.Items.Add("Start Discord", null, StartDiscord);
             contextMenu.Items.Add("Stop Discord", null, StopDiscord);
             contextMenu.Items.Add(new ToolStripSeparator());
-            contextMenu.Items.Add("Show window", null, ShowWindow);
+
+            startupMenuItem = new ToolStripMenuItem("Starten met Windows")
+            {
+                Checked = StartupManager.IsEnabled,
+                CheckOnClick = true
+            };
+
+            startupMenuItem.CheckedChanged += StartupMenuItem_CheckedChanged;
+            contextMenu.Items.Add(startupMenuItem);
+
             contextMenu.Items.Add(new ToolStripSeparator());
-            contextMenu.Items.Add("Exit", null, ExitApp);
+            contextMenu.Items.Add("Venster tonen", null, ShowWindow);
+            contextMenu.Items.Add(new ToolStripSeparator());
+            contextMenu.Items.Add("Afsluiten", null, ExitApp);
 
             trayIcon = new NotifyIcon
             {
@@ -35,11 +51,22 @@ namespace OsirisDiscordActivity
                 Text = "Osiris Discord Activity",
                 Visible = true
             };
+
             trayIcon.DoubleClick += ShowWindow;
 
             loginScreen = new LoginScreen(osirisHandler, OnLoginSucceeded);
             loginScreen.FormClosed += LoginScreen_FormClosed;
             loginScreen.Show();
+
+            if (startInTray)
+            {
+                loginScreen.Hide();
+            }
+        }
+
+        private void StartupMenuItem_CheckedChanged(object sender, EventArgs e)
+        {
+            StartupManager.SetEnabled(startupMenuItem.Checked);
         }
 
         private void OnLoginSucceeded(Gebruiker gebruiker)
@@ -57,14 +84,26 @@ namespace OsirisDiscordActivity
             mainWindow = new MainWindow(osirisHandler, gebruiker);
             mainWindow.FormClosing += MainWindow_FormClosing;
             mainWindow.Show();
-            mainWindow.Activate();
+
+            if (startInTray)
+            {
+                mainWindow.Hide();
+                mainWindow.StartDiscord();
+            }
+            else
+            {
+                mainWindow.Activate();
+            }
         }
 
         private void LoginScreen_FormClosed(object sender, FormClosedEventArgs e)
         {
             loginScreen = null;
+
             if (!exiting && mainWindow == null)
+            {
                 ExitApp(this, EventArgs.Empty);
+            }
         }
 
         private void MainWindow_FormClosing(object sender, FormClosingEventArgs e)
@@ -98,7 +137,9 @@ namespace OsirisDiscordActivity
             if (mainWindow != null)
             {
                 if (mainWindow.WindowState == FormWindowState.Minimized)
+                {
                     mainWindow.WindowState = FormWindowState.Normal;
+                }
 
                 mainWindow.Show();
                 mainWindow.Activate();
@@ -111,6 +152,7 @@ namespace OsirisDiscordActivity
                 return;
 
             exiting = true;
+
             trayIcon.Visible = false;
             trayIcon.Dispose();
             contextMenu.Dispose();

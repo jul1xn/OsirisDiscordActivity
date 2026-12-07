@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
+using System;
 using System.Windows.Forms;
 
 namespace OsirisDiscordActivity
@@ -10,15 +7,24 @@ namespace OsirisDiscordActivity
     {
         public static OsirisHandler handler = new OsirisHandler();
 
-        /// <summary>
-        /// The main entry point for the application.
-        /// </summary>
         [STAThread]
-        static void Main()
+        private static void Main(string[] args)
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new BackgroundHandler(handler));
+
+            bool startInTray = false;
+
+            foreach (string argument in args)
+            {
+                if (string.Equals(argument, "--startup", StringComparison.OrdinalIgnoreCase))
+                {
+                    startInTray = true;
+                    break;
+                }
+            }
+
+            Application.Run(new BackgroundHandler(handler, startInTray));
         }
     }
 }
